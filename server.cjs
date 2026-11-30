@@ -242,7 +242,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Clean URL to prevent directory traversal
-  let safeUrl = path.normalize(reqUrl).replace(/^(\.\.[\/\\])+/, '');
+  let cleanReqUrl = reqUrl === '/collections' ? '/collections.html' : reqUrl;
+  let safeUrl = path.normalize(cleanReqUrl).replace(/^(\.\.[\/\\])+/, '');
   let filePath = path.join(__dirname, safeUrl);
 
   fs.stat(filePath, (err, stats) => {

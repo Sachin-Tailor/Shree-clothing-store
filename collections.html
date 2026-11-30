@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Shree — Modern Traditional Elegance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        shree: {
+                            light: '#8D6E63',
+                            DEFAULT: '#5D4037',
+                            dark: '#3E2723',
+                            bg: '#FAF8F5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="font-sans bg-shree-bg text-shree-dark antialiased selection:bg-shree selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-shree-light/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-shree-dark hover:text-shree focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="/" class="font-serif text-3xl font-bold tracking-widest text-shree-dark">
+                        SHREE<span class="text-shree text-4xl leading-none">.</span>
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex space-x-8 lg:space-x-12">
+                    <a href="/" class="text-sm uppercase tracking-wider text-gray-500 hover:text-shree font-medium transition duration-300 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-shree transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="/collections" class="text-sm uppercase tracking-wider text-shree-dark font-semibold transition duration-300 relative group">
+                        Collections
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-shree"></span>
+                    </a>
+                    <a href="/#about" class="text-sm uppercase tracking-wider text-gray-500 hover:text-shree font-medium transition duration-300 relative group">
+                        About Us
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-shree transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+
+                <div class="flex items-center space-x-4 text-shree-dark">
+                    <a href="/#collections" class="relative hover:text-shree transition" title="Go to Store Cart">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count-badge" class="absolute -top-1.5 -right-1.5 bg-shree text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 w-72 bg-white z-[1050] transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col md:hidden border-r border-shree-light/20">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-shree-bg">
+            <span class="font-serif text-2xl font-bold tracking-widest text-shree-dark">SHREE</span>
+            <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-shree-dark transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 space-y-5">
+            <a href="/" class="text-base uppercase tracking-wider text-gray-500 hover:text-shree font-semibold transition flex items-center gap-2">
+                <i data-lucide="home" class="w-4 h-4 text-shree"></i> Home
+            </a>
+            <a href="/collections" class="text-base uppercase tracking-wider text-shree-dark font-semibold transition flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-shree"></i> Collections
+            </a>
+            <a href="/#about" class="text-base uppercase tracking-wider text-gray-500 hover:text-shree font-semibold transition flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-shree"></i> About Us
+            </a>
+            <a href="/admin.html" class="text-base uppercase tracking-wider text-amber-600 hover:text-shree font-semibold transition flex items-center gap-2 border-t border-gray-100 pt-4">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Store Admin
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN COLLECTIONS PAGE -->
+    <main class="pt-28 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Page Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <p class="text-xs uppercase tracking-[0.25em] text-shree font-semibold mb-2">Shree Complete Gallery</p>
+                <h1 class="font-serif text-3xl sm:text-5xl text-shree-dark font-bold mb-3">All Collections</h1>
+                <p class="text-sm sm:text-base text-gray-500">Explore our complete showcase of handcrafted sarees, kurtis, dupattas, denim, and modern streetwear.</p>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 bg-white p-4 rounded-sm border border-shree-light/15 shadow-sm">
+                <div id="filter-tabs" class="flex flex-wrap justify-center gap-2">
+                    <button data-cat="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-dark text-white transition">All (24)</button>
+                    <button data-cat="sarees" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-bg text-shree-dark hover:bg-shree-light/20 transition">Sarees (4)</button>
+                    <button data-cat="kurtis" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-bg text-shree-dark hover:bg-shree-light/20 transition">Kurtis (5)</button>
+                    <button data-cat="dupattas" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-bg text-shree-dark hover:bg-shree-light/20 transition">Dupattas (5)</button>
+                    <button data-cat="jeans" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-bg text-shree-dark hover:bg-shree-light/20 transition">Jeans (5)</button>
+                    <button data-cat="tshirts" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-sm bg-shree-bg text-shree-dark hover:bg-shree-light/20 transition">T-Shirts (5)</button>
+                </div>
+                <div class="relative w-full md:w-64">
+                    <input id="collection-search" type="text" placeholder="Search collection..." class="w-full pl-9 pr-4 py-2 text-sm border border-shree-light/25 rounded-sm bg-shree-bg focus:outline-none focus:border-shree">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+            </div>
+
+            <!-- Gallery Grid: 2 cols on mobile, 3 on tablet, 4 on desktop -->
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+            <!-- Empty state -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-sm border border-shree-light/15 mt-6">
+                <p class="font-serif text-xl text-shree-dark mb-2">No items matched your search</p>
+                <button onclick="resetFilters()" class="text-xs uppercase tracking-wider text-shree font-semibold underline">Show All Collections</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="preview-modal" class="fixed inset-0 z-[1200] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if(event.target===this) closePreview()">
+        <div class="bg-white max-w-3xl w-full rounded-sm overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative">
+            <button onclick="closePreview()" class="absolute top-3 right-3 z-10 bg-white/90 hover:bg-white text-shree-dark p-2 rounded-full shadow">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="bg-shree-bg aspect-[3/4] md:aspect-auto md:h-[480px]">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <p id="modal-tag" class="text-xs uppercase tracking-widest text-shree font-semibold mb-2"></p>
+                    <h2 id="modal-name" class="font-serif text-2xl sm:text-3xl text-shree-dark font-bold mb-3"></h2>
+                    <p id="modal-price" class="text-xl font-semibold text-gray-900 mb-4"></p>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-6">Crafted with attention to detail and authentic Indian artistry. Available for immediate dispatch with 30-day easy returns.</p>
+                </div>
+                <div class="space-y-3">
+                    <button id="modal-add-btn" class="w-full bg-shree-dark hover:bg-shree text-white py-3.5 text-xs uppercase tracking-widest font-semibold transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                    <a href="/#collections" class="block text-center w-full border border-shree-dark text-shree-dark hover:bg-shree-bg py-3 text-xs uppercase tracking-widest font-semibold transition">
+                        Go to Checkout / Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[1300] bg-shree-dark text-white px-5 py-3 rounded-sm shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-shree-dark text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+            <span class="font-serif text-xl font-bold tracking-widest text-white">SHREE</span>
+            <p>&copy; 2026 Shree. All rights reserved.</p>
+            <a href="/" class="text-amber-200 hover:text-white transition">Back to Home &rarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        const ITEMS = [
+            { id: 'prod_0', name: 'Terracotta Silk Saree', tag: 'Handwoven', cat: 'sarees', price: 145, img: 'public/red_zari_saree.webp' },
+            { id: 'prod_1', name: 'Royal Blue & Pink Silk Saree', tag: 'Bridal', cat: 'sarees', price: 299, img: 'public/blue_pink_saree.webp' },
+            { id: 'prod_2', name: 'Mint Green Net Saree', tag: 'Festive', cat: 'sarees', price: 85, img: 'public/green_net_saree.webp' },
+            { id: 'prod_3', name: 'Vibrant Yellow Bridal Saree', tag: 'Haldi Special', cat: 'sarees', price: 110, img: 'public/yellow_bridal_saree.webp' },
+
+            { id: 'prod_4', name: 'Mustard Orange Anarkali Kurti', tag: 'Festive', cat: 'kurtis', price: 115, img: 'public/orange_anarkali_kurti.webp' },
+            { id: 'prod_5', name: 'Olive Green Bandhani Kurti', tag: 'Hand-dyed', cat: 'kurtis', price: 75, img: 'public/green_bandhani_kurti.webp' },
+            { id: 'prod_6', name: 'Butterfly Print Kurti Set', tag: 'Contemporary', cat: 'kurtis', price: 130, img: 'public/black_butterfly_kurti.webp' },
+            { id: 'prod_7', name: 'Pastel Blue Lace Kurti', tag: 'Summer Edit', cat: 'kurtis', price: 140, img: 'public/blue_lace_kurti.webp' },
+            { id: 'prod_8', name: 'Deep Indigo Embroidered Kurti', tag: 'Artisan', cat: 'kurtis', price: 95, img: 'public/indigo_kurti.webp' },
+
+            { id: 'prod_9', name: 'Pink Bandhani Silk Dupatta', tag: 'Artisanal', cat: 'dupattas', price: 45, img: 'public/pink_bandhani_dupatta.webp' },
+            { id: 'prod_10', name: 'Royal Patola Silk Dupatta', tag: 'Heritage', cat: 'dupattas', price: 95, img: 'public/patola_silk_dupatta.webp' },
+            { id: 'prod_11', name: 'Navy Multi Phulkari Dupatta', tag: 'Festive', cat: 'dupattas', price: 65, img: 'public/phulkari_dupatta.webp' },
+            { id: 'prod_12', name: 'Golden Ikat Patola Dupatta', tag: 'Handloom', cat: 'dupattas', price: 85, img: 'public/yellow_patola_dupatta.webp' },
+            { id: 'prod_13', name: 'Earthy Kalamkari Cotton Dupatta', tag: 'Handcrafted', cat: 'dupattas', price: 55, img: 'public/kalamkari_dupatta.webp' },
+
+            { id: 'prod_14', name: 'Relaxed Denim Cargo Jeans', tag: 'Streetwear', cat: 'jeans', price: 89, img: 'public/blue_cargo_jeans.webp' },
+            { id: 'prod_15', name: 'Classic Light Wash Skinny Jeans', tag: 'Everyday', cat: 'jeans', price: 59, img: 'public/light_skinny_jeans.webp' },
+            { id: 'prod_16', name: 'High-Waist Wide-Leg Jeans', tag: 'Retro Fit', cat: 'jeans', price: 79, img: 'public/dark_wide_jeans.webp' },
+            { id: 'prod_17', name: 'Ring Seam Skinny Jeans', tag: 'Statement', cat: 'jeans', price: 99, img: 'public/ring_seam_jeans.webp' },
+            { id: 'prod_18', name: 'Earth Tone Cargo Jeans', tag: 'Utility', cat: 'jeans', price: 85, img: 'public/brown_cargo_jeans.webp' },
+
+            { id: 'prod_19', name: 'Terracotta Smile Oversized Tee', tag: 'Streetwear', cat: 'tshirts', price: 35, img: 'public/orange_smile_tshirt.webp' },
+            { id: 'prod_20', name: 'Five Hearts Oversized Tee', tag: 'Minimalist', cat: 'tshirts', price: 38, img: 'public/brown_hearts_tshirt.webp' },
+            { id: 'prod_21', name: 'Gothic Anime Punk Tee', tag: 'Edgy Edit', cat: 'tshirts', price: 42, img: 'public/gothic_anime_tshirt.webp' },
+            { id: 'prod_22', name: 'Y2K Crow Double-Layered Tee', tag: 'Urban Y2K', cat: 'tshirts', price: 49, img: 'public/crow_y2k_tshirt.webp' },
+            { id: 'prod_23', name: 'Gothic Wings & Cross Tee', tag: 'Alternative', cat: 'tshirts', price: 45, img: 'public/cross_wings_tshirt.webp' }
+        ];
+
+        let activeCat = 'all';
+        let searchQuery = '';
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('-translate-x-full');
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('shree_cart') || '[]');
+            const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            document.getElementById('cart-count-badge').textContent = totalQty;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2500);
+        }
+
+        function addItemToCart(item) {
+            const cart = JSON.parse(localStorage.getItem('shree_cart') || '[]');
+            const existing = cart.find(c => c.id === item.id);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+            }
+            localStorage.setItem('shree_cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast(`Added "${item.name}" to cart`);
+        }
+
+        function openPreview(id) {
+            const item = ITEMS.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-img').alt = item.name;
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-name').textContent = item.name;
+            document.getElementById('modal-price').textContent = '₹' + item.price.toFixed(2);
+            document.getElementById('modal-add-btn').onclick = () => addItemToCart(item);
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('gallery-grid');
+            const empty = document.getElementById('empty-state');
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = ITEMS.filter(item => {
+                const matchCat = activeCat === 'all' || item.cat === activeCat;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-shree-light/10 cursor-pointer" onclick="openPreview('${item.id}')">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-shree-bg">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-3 sm:p-4">
+                        <p class="text-[10px] sm:text-xs text-shree uppercase tracking-wider mb-0.5">${item.tag}</p>
+                        <h3 class="font-serif text-sm sm:text-base text-shree-dark font-semibold leading-snug mb-1 truncate">${item.name}</h3>
+                        <p class="text-xs sm:text-sm text-gray-900 font-medium">₹${item.price.toFixed(2)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetFilters() {
+            activeCat = 'all';
+            searchQuery = '';
+            document.getElementById('collection-search').value = '';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-shree-dark', 'text-white');
+                b.classList.add('bg-shree-bg', 'text-shree-dark');
+            });
+            document.querySelector('.filter-btn[data-cat="all"]').classList.add('active', 'bg-shree-dark', 'text-white');
+            renderGrid();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-shree-dark', 'text-white');
+                    b.classList.add('bg-shree-bg', 'text-shree-dark');
+                });
+                btn.classList.add('active', 'bg-shree-dark', 'text-white');
+                btn.classList.remove('bg-shree-bg', 'text-shree-dark');
+                activeCat = btn.getAttribute('data-cat');
+                renderGrid();
+            });
+        });
+
+        document.getElementById('collection-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGrid();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            updateCartBadge();
+            renderGrid();
+        });
+    </script>
+</body>
+</html>
