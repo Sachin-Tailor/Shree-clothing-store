@@ -143,7 +143,7 @@
                 <div class="bg-white p-6 rounded border border-gray-200 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">Total Revenue</p>
-                        <h3 id="stat-total-revenue" class="font-serif text-3xl text-emerald-700 font-bold">$0.00</h3>
+                        <h3 id="stat-total-revenue" class="font-serif text-3xl text-emerald-700 font-bold">₹0.00</h3>
                     </div>
                     <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
                         <i data-lucide="dollar-sign" class="w-6 h-6"></i>
@@ -387,7 +387,7 @@
 
                 const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Recently';
 
-                const itemsSummary = (order.items || []).map(item => `<div class="truncate max-w-[220px]">&bull; <strong>${item.name}</strong> x${item.qty} ($${(item.price * item.qty).toFixed(2)})</div>`).join('');
+                const itemsSummary = (order.items || []).map(item => `<div class="truncate max-w-[220px]">&bull; <strong>${item.name}</strong> x${item.qty} (₹${(item.price * item.qty).toFixed(2)})</div>`).join('');
 
                 const statusColor = order.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800' :
                                     order.status === 'Shipped' ? 'bg-blue-100 text-blue-800' :
@@ -407,7 +407,7 @@
                         ${itemsSummary || '<span class="text-gray-400">1 Item</span>'}
                     </td>
                     <td class="py-3.5 px-4 font-serif font-bold text-shree-dark text-sm">
-                        $${(parseFloat(order.total) || 0).toFixed(2)}
+                        ₹${(parseFloat(order.total) || 0).toFixed(2)}
                     </td>
                     <td class="py-3.5 px-4">
                         <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">${order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online'}</span>
@@ -433,7 +433,7 @@
 
         function updateStats(totalOrders, revenue, codCount) {
             document.getElementById('stat-total-orders').textContent = totalOrders;
-            document.getElementById('stat-total-revenue').textContent = '$' + revenue.toFixed(2);
+            document.getElementById('stat-total-revenue').textContent = '₹' + revenue.toFixed(2);
             document.getElementById('stat-cod-orders').textContent = codCount;
         }
 
