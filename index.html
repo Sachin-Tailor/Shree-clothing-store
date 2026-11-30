@@ -968,7 +968,7 @@
     </section>
 
     <!-- NEW ARRIVALS & CATALOG FILTER SECTION -->
-    <section id="collections" class="py-16 bg-shree-bg">
+    <section id="collections" class="py-16 bg-shree-bg scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Breadcrumbs & Section Title -->
@@ -1705,7 +1705,7 @@
             </div>
             
             <div class="mt-10 text-center md:hidden">
-                <a href="#" class="inline-flex items-center border border-shree-dark text-shree-dark px-6 py-3 font-medium hover:bg-shree-dark hover:text-white transition">
+                <a href="#collections" onclick="const allTab = document.querySelector('.category-tab[data-category=&quot;all&quot;]'); if (allTab) allTab.click(); document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' }); return false;" class="inline-flex items-center border border-shree-dark text-shree-dark px-6 py-3 font-medium hover:bg-shree-dark hover:text-white transition">
                     View All Collections
                 </a>
             </div>
