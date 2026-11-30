@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shree | Modern Traditional Elegance</title>
     
-    <!-- Google Fonts -->
+    <!-- Resource Hints & Preconnects for Ultra Fast Loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://www.gstatic.com">
+    <link rel="preload" as="image" href="public/hero_bg.webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
@@ -47,12 +53,8 @@
         }
     </script>
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Firebase SDK Compat (Loads Firebase App and Firestore database client) -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <!-- Lucide Icons (Fast Multi-CDN Cached Build, Deferred) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
     <style>
         /* Custom Scroll Animations */
@@ -857,7 +859,7 @@
 
     <!-- HERO SECTION (CINEMATIC REALISTIC VIDEO BANNER) -->
     <section id="home" class="relative w-full aspect-video md:aspect-auto md:h-screen flex items-center justify-center overflow-hidden bg-[#050505] md:pt-20">
-        <!-- Ultra Realistic Video Player with Hardware-Accelerated Sharpness -->
+        <!-- Ultra Realistic 1080p HD Video Player -->
         <video 
             id="heroVideo"
             autoplay 
@@ -865,13 +867,13 @@
             playsinline 
             webkit-playsinline
             preload="auto"
-            poster="public/hero_bg.jpg" 
+            poster="public/hero_bg.webp" 
             class="absolute inset-0 w-full h-full object-contain md:object-cover object-center pointer-events-none"
-            style="filter: contrast(1.08) saturate(1.12) brightness(1.03); -webkit-filter: contrast(1.08) saturate(1.12) brightness(1.03); image-rendering: -webkit-optimize-contrast; transform: translate3d(0, 0, 0); will-change: transform;"
+            style="transform: translate3d(0, 0, 0); will-change: transform;"
         >
+            <source src="public/hero_video.webm" type="video/webm">
             <source src="public/hero_video.mp4" type="video/mp4">
-            <source src="/public/hero_video.mp4" type="video/mp4">
-            <img src="public/hero_bg.jpg" alt="Shree Traditional Elegance" class="w-full h-full object-cover object-center">
+            <img src="public/hero_bg.webp" alt="Shree Traditional Elegance" class="w-full h-full object-cover object-center" fetchpriority="high">
         </video>
 
         <!-- Soft Dark Vignette (smoothly deepens when video freezes for text legibility) -->
@@ -922,7 +924,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Category 1 -->
                 <div class="group relative h-96 overflow-hidden reveal bg-shree-bg" style="transition-delay: 0.1s;">
-                    <img src="public/red_zari_saree.png" alt="Ethnic Wear" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    <img src="public/red_zari_saree.webp" alt="Ethnic Wear" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                         <h3 class="font-serif text-2xl text-white mb-2">Ethnic Wear</h3>
@@ -933,7 +935,7 @@
 
                 <!-- Category 2 -->
                 <div class="group relative h-96 overflow-hidden reveal bg-shree-bg" style="transition-delay: 0.2s;">
-                    <img src="public/yellow_bridal_saree.png" alt="Bridal Collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    <img src="public/yellow_bridal_saree.webp" alt="Bridal Collection" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                         <h3 class="font-serif text-2xl text-white mb-2">Bridal Collection</h3>
@@ -944,7 +946,7 @@
 
                 <!-- Category 3 -->
                 <div class="group relative h-96 overflow-hidden reveal bg-shree-bg" style="transition-delay: 0.3s;">
-                    <img src="public/blue_pink_saree.png" alt="Festive Wear" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
+                    <img src="public/blue_pink_saree.webp" alt="Festive Wear" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                         <h3 class="font-serif text-2xl text-white mb-2">Festive Wear</h3>
@@ -1128,7 +1130,7 @@
                 <!-- Product 1 (Saree) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="sarees" data-product-color="red" data-product-price="145">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/red_zari_saree.png" alt="Terracotta Silk Saree" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/red_zari_saree.webp" alt="Terracotta Silk Saree" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <!-- Modern Add to Cart Overlay -->
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
@@ -1152,7 +1154,7 @@
                 <!-- Product 2 (Saree) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="sarees" data-product-color="blue" data-product-price="299" style="transition-delay: 0.1s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/blue_pink_saree.png" alt="Royal Blue & Pink Silk Saree" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/blue_pink_saree.webp" alt="Royal Blue & Pink Silk Saree" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1175,7 +1177,7 @@
                 <!-- Product 3 (Saree) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="sarees" data-product-color="green" data-product-price="85" style="transition-delay: 0.2s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/green_net_saree.png" alt="Mint Green Net Saree" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/green_net_saree.webp" alt="Mint Green Net Saree" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1198,7 +1200,7 @@
                 <!-- Product 4 (Saree) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="sarees" data-product-color="yellow" data-product-price="110" style="transition-delay: 0.3s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/yellow_bridal_saree.png" alt="Vibrant Yellow Bridal Saree" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/yellow_bridal_saree.webp" alt="Vibrant Yellow Bridal Saree" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-4 left-4">
                             <span class="bg-shree text-white text-xs px-2 py-1 uppercase tracking-wide">Bestseller</span>
                         </div>
@@ -1224,7 +1226,7 @@
                 <!-- Product 5 (Kurti) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="kurtis" data-product-color="yellow" data-product-price="115" style="transition-delay: 0.1s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/orange_anarkali_kurti.png" alt="Mustard Orange Anarkali Kurti" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/orange_anarkali_kurti.webp" alt="Mustard Orange Anarkali Kurti" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1247,7 +1249,7 @@
                 <!-- Product 6 (Kurti) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="kurtis" data-product-color="green" data-product-price="75" style="transition-delay: 0.2s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/green_bandhani_kurti.png" alt="Olive Green Bandhani Kurti" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/green_bandhani_kurti.webp" alt="Olive Green Bandhani Kurti" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1270,7 +1272,7 @@
                 <!-- Product 7 (Kurti) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="kurtis" data-product-color="black" data-product-price="130" style="transition-delay: 0.3s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/black_butterfly_kurti.png" alt="Butterfly Print Kurti Set" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/black_butterfly_kurti.webp" alt="Butterfly Print Kurti Set" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1293,7 +1295,7 @@
                 <!-- Product 8 (Kurti) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="kurtis" data-product-color="blue" data-product-price="140" style="transition-delay: 0.4s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/blue_lace_kurti.png" alt="Pastel Blue Lace Kurti" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/blue_lace_kurti.webp" alt="Pastel Blue Lace Kurti" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1316,7 +1318,7 @@
                 <!-- Product 9 (Kurti) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="kurtis" data-product-color="blue" data-product-price="95" style="transition-delay: 0.5s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/indigo_kurti.png" alt="Deep Indigo Embroidered Kurti" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/indigo_kurti.webp" alt="Deep Indigo Embroidered Kurti" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1339,7 +1341,7 @@
                 <!-- Product 10 (Dupatta) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="dupattas" data-product-color="pink" data-product-price="45" style="transition-delay: 0.1s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/pink_bandhani_dupatta.png" alt="Pink Bandhani Silk Dupatta" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/pink_bandhani_dupatta.webp" alt="Pink Bandhani Silk Dupatta" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1362,7 +1364,7 @@
                 <!-- Product 11 (Dupatta) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="dupattas" data-product-color="red" data-product-price="95" style="transition-delay: 0.2s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/patola_silk_dupatta.png" alt="Royal Patola Silk Dupatta" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/patola_silk_dupatta.webp" alt="Royal Patola Silk Dupatta" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1385,7 +1387,7 @@
                 <!-- Product 12 (Dupatta) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="dupattas" data-product-color="blue" data-product-price="65" style="transition-delay: 0.3s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/phulkari_dupatta.png" alt="Navy Multi Phulkari Dupatta" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/phulkari_dupatta.webp" alt="Navy Multi Phulkari Dupatta" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1408,7 +1410,7 @@
                 <!-- Product 13 (Dupatta) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="dupattas" data-product-color="yellow" data-product-price="85" style="transition-delay: 0.4s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/yellow_patola_dupatta.png" alt="Golden Ikat Patola Dupatta" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/yellow_patola_dupatta.webp" alt="Golden Ikat Patola Dupatta" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1431,7 +1433,7 @@
                 <!-- Product 14 (Dupatta) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="dupattas" data-product-color="brown" data-product-price="55" style="transition-delay: 0.5s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/kalamkari_dupatta.png" alt="Earthy Kalamkari Cotton Dupatta" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/kalamkari_dupatta.webp" alt="Earthy Kalamkari Cotton Dupatta" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1454,7 +1456,7 @@
                 <!-- Product 15 (Jeans) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="jeans" data-product-color="blue" data-product-price="89" style="transition-delay: 0.1s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/blue_cargo_jeans.png" alt="Relaxed Denim Cargo Jeans" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/blue_cargo_jeans.webp" alt="Relaxed Denim Cargo Jeans" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1477,7 +1479,7 @@
                 <!-- Product 16 (Jeans) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="jeans" data-product-color="blue" data-product-price="59" style="transition-delay: 0.2s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/light_skinny_jeans.png" alt="Classic Light Wash Skinny Jeans" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/light_skinny_jeans.webp" alt="Classic Light Wash Skinny Jeans" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1500,7 +1502,7 @@
                 <!-- Product 17 (Jeans) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="jeans" data-product-color="blue" data-product-price="79" style="transition-delay: 0.3s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/dark_wide_jeans.png" alt="High-Waist Wide-Leg Jeans" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/dark_wide_jeans.webp" alt="High-Waist Wide-Leg Jeans" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1523,7 +1525,7 @@
                 <!-- Product 18 (Jeans) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="jeans" data-product-color="blue" data-product-price="99" style="transition-delay: 0.4s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/ring_seam_jeans.png" alt="Ring Seam Skinny Jeans" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/ring_seam_jeans.webp" alt="Ring Seam Skinny Jeans" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1546,7 +1548,7 @@
                 <!-- Product 19 (Jeans) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="jeans" data-product-color="brown" data-product-price="85" style="transition-delay: 0.5s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/brown_cargo_jeans.png" alt="Earth Tone Cargo Jeans" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/brown_cargo_jeans.webp" alt="Earth Tone Cargo Jeans" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1569,7 +1571,7 @@
                 <!-- Product 20 (T-Shirt) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="tshirts" data-product-color="yellow" data-product-price="35" style="transition-delay: 0.1s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/orange_smile_tshirt.png" alt="Terracotta Smile Oversized Tee" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/orange_smile_tshirt.webp" alt="Terracotta Smile Oversized Tee" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1592,7 +1594,7 @@
                 <!-- Product 21 (T-Shirt) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="tshirts" data-product-color="brown" data-product-price="38" style="transition-delay: 0.2s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/brown_hearts_tshirt.png" alt="Five Hearts Oversized Tee" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/brown_hearts_tshirt.webp" alt="Five Hearts Oversized Tee" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1615,7 +1617,7 @@
                 <!-- Product 22 (T-Shirt) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="tshirts" data-product-color="black" data-product-price="42" style="transition-delay: 0.3s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/gothic_anime_tshirt.png" alt="Gothic Anime Punk Tee" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/gothic_anime_tshirt.webp" alt="Gothic Anime Punk Tee" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1638,7 +1640,7 @@
                 <!-- Product 23 (T-Shirt) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="tshirts" data-product-color="black" data-product-price="49" style="transition-delay: 0.4s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/crow_y2k_tshirt.png" alt="Y2K Crow Double-Layered Tee" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/crow_y2k_tshirt.webp" alt="Y2K Crow Double-Layered Tee" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1661,7 +1663,7 @@
                 <!-- Product 24 (T-Shirt) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="tshirts" data-product-color="black" data-product-price="45" style="transition-delay: 0.5s;">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
-                        <img src="public/cross_wings_tshirt.png" alt="Gothic Wings & Cross Tee" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <img src="public/cross_wings_tshirt.webp" alt="Gothic Wings & Cross Tee" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
                             <button class="bg-shree-dark text-white px-6 py-2 text-sm uppercase tracking-wider hover:bg-shree w-full flex items-center justify-center space-x-2 transition">
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1705,7 +1707,7 @@
     <section id="about" class="py-0 bg-white">
         <div class="flex flex-col lg:flex-row min-h-[600px]">
             <div class="lg:w-1/2 relative bg-shree-dark min-h-[400px] lg:min-h-full">
-                <img src="https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?q=80&w=2074&auto=format&fit=crop" alt="Craftsmanship" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay">
+                <img src="https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?q=80&w=1200&auto=format&fit=crop" alt="Craftsmanship" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay">
             </div>
             <div class="lg:w-1/2 flex items-center justify-center p-10 lg:p-20 bg-white reveal">
                 <div class="max-w-lg">
@@ -1717,7 +1719,7 @@
                     <p class="text-gray-600 mb-8 leading-relaxed">
                         Every thread, every carving, and every brushstroke tells a story of heritage, reimagined through a modern lens in our earthy palette of whites and browns.
                     </p>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Signature_Placeholder.png" alt="Founder Signature" class="h-12 opacity-40 mix-blend-multiply filter contrast-200" style="filter: sepia(1) hue-rotate(330deg) saturate(2) brightness(0.5);">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Signature_Placeholder.png" alt="Founder Signature" loading="lazy" decoding="async" class="h-12 opacity-40 mix-blend-multiply filter contrast-200" style="filter: sepia(1) hue-rotate(330deg) saturate(2) brightness(0.5);">
                 </div>
             </div>
         </div>
@@ -1833,6 +1835,10 @@
         <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
     </footer>
 
+    <!-- Firebase SDK Compat (Deferred to prevent blocking initial render) -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
     <!-- Scripts -->
     <script>
         // =====================================================
@@ -1848,24 +1854,39 @@
             measurementId: "G-KME1T45M72"
         };
 
-        // Initialize Firebase if configured
+        // Initialize Firebase safely without blocking rendering
         let db = null;
         const isFirebaseConfigured = firebaseConfig && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
         
-        if (isFirebaseConfigured) {
-            try {
-                firebase.initializeApp(firebaseConfig);
-                db = firebase.firestore();
-                console.log("Firebase Firestore Initialized Successfully!");
-            } catch (err) {
-                console.error("Firebase initialization failed:", err.message);
+        function initFirebase() {
+            if (isFirebaseConfigured && typeof firebase !== 'undefined' && !db) {
+                try {
+                    firebase.initializeApp(firebaseConfig);
+                    db = firebase.firestore();
+                    console.log("Firebase Firestore Initialized Successfully!");
+                } catch (err) {
+                    console.error("Firebase initialization failed:", err.message);
+                }
             }
-        } else {
-            console.warn("Firebase is not configured. Orders will be saved only in LocalStorage.");
         }
 
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        if (typeof firebase !== 'undefined') {
+            initFirebase();
+        } else {
+            window.addEventListener('DOMContentLoaded', initFirebase);
+            window.addEventListener('load', initFirebase);
+        }
+
+        // Initialize Lucide Icons safely after deferred script loads
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        } else {
+            window.addEventListener('DOMContentLoaded', () => {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            });
+        }
 
         // Header Scroll Effect
         const header = document.getElementById('header');
@@ -2222,6 +2243,9 @@
             }
 
             // 3. Send to Firebase Firestore Database
+            if (!db && typeof firebase !== 'undefined') {
+                initFirebase();
+            }
             if (db) {
                 try {
                     await db.collection('orders').doc(generatedOrderId).set(orderPayload);
@@ -2966,6 +2990,12 @@
                 vid.pause();
                 showHeroTextOverlay();
             });
+
+            vid.addEventListener('error', showHeroTextOverlay);
+            vid.addEventListener('stalled', function() {
+                setTimeout(showHeroTextOverlay, 2000);
+            });
+            setTimeout(showHeroTextOverlay, 7500);
 
             // Autoplay with touch/click fallback on mobile browsers
             const tryPlay = function() {
