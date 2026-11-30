@@ -905,7 +905,7 @@
                 
                 <div>
                     <a 
-                        href="#collections" 
+                        href="/collections" 
                         id="heroExploreBtn"
                         class="inline-flex items-center gap-2 px-6 py-2.5 sm:px-10 sm:py-4 bg-[#8D3A3A] hover:bg-[#6E2C2C] active:scale-95 text-white font-medium tracking-[0.18em] uppercase text-[10px] sm:text-sm rounded-sm shadow-[0_10px_35px_rgba(141,58,58,0.7)] hover:shadow-[0_15px_45px_rgba(141,58,58,0.95)] border border-amber-200/30 transition-all duration-300 group cursor-pointer"
                     >
@@ -916,8 +916,8 @@
             </div>
         </div>
 
-        <!-- Background Click Area: Clicking anywhere on the video also takes visitor to collections -->
-        <a href="#collections" class="absolute inset-0 z-10 cursor-pointer" aria-label="Explore Collection">
+        <!-- Background Click Area: Clicking anywhere on the hero banner also opens /collections -->
+        <a href="/collections" class="absolute inset-0 z-10 cursor-pointer" aria-label="Explore Collection">
             <span class="sr-only">Explore Collection</span>
         </a>
     </section>
@@ -1705,7 +1705,7 @@
             </div>
             
             <div class="mt-10 text-center md:hidden">
-                <a href="#collections" onclick="const allTab = document.querySelector('.category-tab[data-category=&quot;all&quot;]'); if (allTab) allTab.click(); document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' }); return false;" class="inline-flex items-center border border-shree-dark text-shree-dark px-6 py-3 font-medium hover:bg-shree-dark hover:text-white transition">
+                <a href="/collections" class="inline-flex items-center border border-shree-dark text-shree-dark px-6 py-3 font-medium hover:bg-shree-dark hover:text-white transition">
                     View All Collections
                 </a>
             </div>
