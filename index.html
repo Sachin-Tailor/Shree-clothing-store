@@ -873,7 +873,7 @@
     </div>
 
     <!-- HERO SECTION (4K ULTRA HD BANNER) -->
-    <section id="home" class="relative w-full min-h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-[#140B07] md:pt-20">
+    <section id="home" class="relative w-full min-h-[78vh] md:h-screen flex items-end md:items-center justify-center overflow-hidden bg-[#140B07] pb-8 md:pb-0 md:pt-20">
         <!-- 4K Ultra HD Hero Image -->
         <picture class="absolute inset-0 w-full h-full pointer-events-none">
             <source srcset="public/hero_banner.webp" type="image/webp">
@@ -886,9 +886,12 @@
             >
         </picture>
 
-        <!-- Main Hero Text Overlay & Single Explore Collection CTA (Left Aligned, Zero Image Dimming) -->
+        <!-- Mobile-Only Soft Bottom Gradient (keeps model face/upper body untouched, desktop unchanged) -->
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none z-10 md:hidden"></div>
+
+        <!-- Main Hero Text Overlay & Single Explore Collection CTA (Mobile: bottom-center, Desktop: left-aligned) -->
         <div id="heroTextOverlay" class="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-            <div class="max-w-xl text-left">
+            <div class="max-w-xl mx-auto md:mx-0 text-center md:text-left">
                 <p class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-amber-200 font-semibold mb-1.5 sm:mb-2 md:mb-3" style="text-shadow: 0 2px 12px rgba(0,0,0,0.85);">Welcome to</p>
                 
                 <!-- Animated Brand Name -->
@@ -896,7 +899,7 @@
                     <span>S</span><span>H</span><span>R</span><span>E</span><span>E</span>
                 </h1>
                 
-                <p class="text-xs sm:text-base md:text-xl text-stone-100 font-light mb-4 sm:mb-8 md:mb-10 max-w-lg leading-relaxed" style="text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
+                <p class="text-xs sm:text-base md:text-xl text-stone-100 font-light mb-4 sm:mb-8 md:mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed" style="text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
                     Where timeless tradition seamlessly weaves into modern elegance. Discover our curated collection of artisanal masterpieces.
                 </p>
                 
