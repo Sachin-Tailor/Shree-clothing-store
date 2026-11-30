@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link rel="dns-prefetch" href="https://www.gstatic.com">
-    <link rel="preload" as="image" href="public/hero_bg.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="public/hero_banner.webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
@@ -94,24 +94,11 @@
             scroll-behavior: smooth;
         }
 
-        /* Mobile Hero Section: 100% full uncropped video framing */
+        /* Mobile Hero Section: Clear fixed navbar and frame 4K hero image cleanly */
         @media (max-width: 767px) {
             #home {
-                margin-top: 5rem !important; /* Clears fixed 80px navbar completely */
-                width: 100% !important;
-                aspect-ratio: 16 / 9 !important;
-                height: auto !important;
-                min-height: unset !important;
-                max-height: unset !important;
-                padding-top: 0 !important;
-                padding-bottom: 0 !important;
-                background-color: #050505 !important;
-            }
-            #home video {
-                object-fit: contain !important;
-                object-position: center center !important;
-                width: 100% !important;
-                height: 100% !important;
+                margin-top: 5rem !important;
+                min-height: 75vh !important;
             }
         }
 
@@ -857,32 +844,25 @@
         </div>
     </div>
 
-    <!-- HERO SECTION (CINEMATIC REALISTIC VIDEO BANNER) -->
-    <section id="home" class="relative w-full aspect-video md:aspect-auto md:h-screen flex items-center justify-center overflow-hidden bg-[#050505] md:pt-20">
-        <!-- Ultra Realistic 1080p HD Video Player -->
-        <video 
-            id="heroVideo"
-            autoplay 
-            muted 
-            playsinline 
-            webkit-playsinline
-            preload="auto"
-            poster="public/hero_bg.webp" 
-            class="absolute inset-0 w-full h-full object-contain md:object-cover object-center pointer-events-none"
-            style="transform: translate3d(0, 0, 0); will-change: transform;"
-        >
-            <source src="public/hero_video.mp4" type="video/mp4">
-            <img src="public/hero_bg.webp" alt="Shree Traditional Elegance" class="w-full h-full object-cover object-center" fetchpriority="high">
-        </video>
+    <!-- HERO SECTION (4K ULTRA HD BANNER) -->
+    <section id="home" class="relative w-full min-h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-[#140B07] md:pt-20">
+        <!-- 4K Ultra HD Hero Image -->
+        <picture class="absolute inset-0 w-full h-full pointer-events-none">
+            <source srcset="public/hero_banner.webp" type="image/webp">
+            <img
+                src="public/hero_banner.jpg"
+                alt="Shree Traditional Elegance — Handcrafted Banarasi Silk Saree"
+                fetchpriority="high"
+                decoding="sync"
+                class="w-full h-full object-cover object-[72%_center] md:object-center"
+            >
+        </picture>
 
-        <!-- Soft Dark Vignette (smoothly deepens when video freezes for text legibility) -->
-        <div id="heroVignette" class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/60 pointer-events-none z-10 transition-opacity duration-1000 opacity-0"></div>
+        <!-- Rich Cinematic Gradient Overlay for Text Legibility -->
+        <div id="heroVignette" class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65 pointer-events-none z-10"></div>
 
-        <!-- Elegant Top Shadow for Header readability during video playback -->
-        <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/50 to-transparent pointer-events-none z-10"></div>
-
-        <!-- Main Hero Text Overlay & Single Explore Collection CTA (Appears when video finishes) -->
-        <div id="heroTextOverlay" class="relative z-20 text-center px-4 max-w-4xl mx-auto transition-all duration-1000 opacity-0 pointer-events-none transform translate-y-6">
+        <!-- Main Hero Text Overlay & Single Explore Collection CTA -->
+        <div id="heroTextOverlay" class="relative z-20 text-center px-4 max-w-4xl mx-auto">
             <p class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-amber-200 font-semibold mb-1 sm:mb-2 md:mb-3 drop-shadow-md">Welcome to</p>
             
             <!-- Animated Brand Name -->
@@ -2950,71 +2930,6 @@
                 }
             }
         }
-
-        // Hero Video Controller: Freeze cleanly on royal models pose & display luxury typography
-        (function() {
-            const vid = document.getElementById('heroVideo');
-            const textOverlay = document.getElementById('heroTextOverlay');
-            const vignette = document.getElementById('heroVignette');
-            if (!vid) return;
-
-            vid.muted = true;
-
-            function showHeroTextOverlay() {
-                if (textOverlay && textOverlay.classList.contains('opacity-0')) {
-                    textOverlay.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-6');
-                    textOverlay.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
-                    if (vignette) {
-                        vignette.classList.remove('opacity-0');
-                        vignette.classList.add('opacity-100');
-                    }
-                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                        window.lucide.createIcons();
-                    }
-                }
-            }
-
-            // Stop cleanly at 7.1s (when models complete grand spin and pose, BEFORE any AI text appears)
-            const CLEAN_FREEZE_TIME = 7.1;
-
-            vid.addEventListener('timeupdate', function() {
-                if (vid.currentTime >= CLEAN_FREEZE_TIME) {
-                    vid.pause();
-                    vid.currentTime = CLEAN_FREEZE_TIME;
-                    showHeroTextOverlay();
-                }
-            });
-
-            vid.addEventListener('ended', function() {
-                vid.pause();
-                showHeroTextOverlay();
-            });
-
-            vid.addEventListener('error', showHeroTextOverlay);
-            vid.addEventListener('stalled', function() {
-                setTimeout(showHeroTextOverlay, 2000);
-            });
-            setTimeout(showHeroTextOverlay, 7500);
-
-            // Autoplay with touch/click fallback on mobile browsers
-            const tryPlay = function() {
-                const p = vid.play();
-                if (p !== undefined) {
-                    p.catch(function() {
-                        const onUserInteract = function() {
-                            vid.play();
-                            document.removeEventListener('touchstart', onUserInteract);
-                            document.removeEventListener('click', onUserInteract);
-                            document.removeEventListener('scroll', onUserInteract);
-                        };
-                        document.addEventListener('touchstart', onUserInteract, { once: true, passive: true });
-                        document.addEventListener('click', onUserInteract, { once: true, passive: true });
-                        document.addEventListener('scroll', onUserInteract, { once: true, passive: true });
-                    });
-                }
-            };
-            tryPlay();
-        })();
 
     </script>
 </body>
