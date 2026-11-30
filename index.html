@@ -858,21 +858,17 @@
             >
         </picture>
 
-        <!-- Rich Cinematic Left-Weighted Gradient Overlay for Text Legibility -->
-        <div id="heroVignette" class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent pointer-events-none z-10"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 pointer-events-none z-10"></div>
-
-        <!-- Main Hero Text Overlay & Single Explore Collection CTA (Left Aligned) -->
+        <!-- Main Hero Text Overlay & Single Explore Collection CTA (Left Aligned, Zero Image Dimming) -->
         <div id="heroTextOverlay" class="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
             <div class="max-w-xl text-left">
-                <p class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-amber-200 font-semibold mb-1.5 sm:mb-2 md:mb-3 drop-shadow-md">Welcome to</p>
+                <p class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-amber-200 font-semibold mb-1.5 sm:mb-2 md:mb-3" style="text-shadow: 0 2px 12px rgba(0,0,0,0.85);">Welcome to</p>
                 
                 <!-- Animated Brand Name -->
-                <h1 class="shree-animate font-serif text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-2 sm:mb-4 md:mb-6 tracking-tight drop-shadow-2xl">
+                <h1 class="shree-animate font-serif text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-2 sm:mb-4 md:mb-6 tracking-tight" style="text-shadow: 0 4px 24px rgba(0,0,0,0.75);">
                     <span>S</span><span>H</span><span>R</span><span>E</span><span>E</span>
                 </h1>
                 
-                <p class="text-xs sm:text-base md:text-xl text-stone-100 font-light mb-4 sm:mb-8 md:mb-10 max-w-lg leading-relaxed drop-shadow-md">
+                <p class="text-xs sm:text-base md:text-xl text-stone-100 font-light mb-4 sm:mb-8 md:mb-10 max-w-lg leading-relaxed" style="text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
                     Where timeless tradition seamlessly weaves into modern elegance. Discover our curated collection of artisanal masterpieces.
                 </p>
                 
@@ -1813,8 +1809,6 @@
             </div>
         </div>
         
-        <!-- Subtle background pattern/texture for footer -->
-        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
     </footer>
 
     <!-- Firebase SDK Compat (Deferred to prevent blocking initial render) -->
