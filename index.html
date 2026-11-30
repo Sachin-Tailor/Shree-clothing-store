@@ -102,6 +102,34 @@
             }
         }
 
+        /* Mobile-only 2-column collection card polish (desktop untouched) */
+        @media (max-width: 639px) {
+            #product-grid .product-card h3 {
+                font-size: 0.92rem;
+                line-height: 1.25;
+            }
+            #product-grid .product-card p.text-xs {
+                font-size: 0.65rem;
+            }
+            #product-grid .product-card p.text-gray-900 {
+                font-size: 0.88rem;
+            }
+            #product-grid .product-card .p-4 {
+                padding: 0.5rem;
+            }
+            #product-grid .product-card .p-4 button {
+                padding: 0.45rem 0.5rem;
+                font-size: 0.7rem;
+            }
+            #product-grid .product-card .top-4.right-4 {
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+            #product-grid .product-card .top-4.right-4 button {
+                padding: 0.375rem;
+            }
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -1103,8 +1131,8 @@
                         </div>
                     </div>
 
-                    <!-- Product Grid (3 cols on desktop) -->
-                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Product Grid (2 cols on mobile, 3 cols on desktop) -->
+                    <div id="product-grid" class="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
                 <!-- Product 1 (Saree) -->
                 <div class="group reveal cursor-pointer product-card" data-product-category="sarees" data-product-color="red" data-product-price="145">
                     <div class="relative bg-white aspect-[3/4] overflow-hidden mb-4 shadow-sm group-hover:shadow-md transition-shadow">
